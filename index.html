@@ -185,7 +185,8 @@
       }
       .catch em { font-style: normal; background: linear-gradient(transparent 62%, var(--lemon) 62%); padding: 0 .15em; }
       .hero .desc { color: var(--ink-soft); font-weight: 700; max-width: 36em; margin: 8px auto 0; font-size: .95rem; }
-      .badges { display: flex; flex-wrap: wrap; gap: 20px 10px; justify-content: center; align-items: center; margin: 18px 0 10px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 20px 10px; justify-content: center; align-items: center; align-content: center; text-align: center; width: 100%; margin: 18px auto 10px; }
+      .badges .sticker { text-align: center; margin-left: auto; margin-right: auto; }
       .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
       .btn {
         display: inline-flex; align-items: center; gap: 8px;
@@ -254,6 +255,9 @@
       .skill-body p { margin: 0 0 8px; }
       .skill-body p:last-child { margin-bottom: 0; }
       .skill-body .lead { color: var(--pink-deep); font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; }
+      .skill-block.design-large .skill-head { font-size: 1.38rem; padding: 12px 18px; }
+      .skill-block.design-large .skill-body { font-size: 1.14rem; line-height: 1.9; padding: 16px 18px 18px; }
+      .skill-block.design-large .skill-body .lead { font-size: 1.18rem; }
       .skills-closing {
         margin: 20px 0 0; text-align: center; font-weight: 800; font-size: .98rem;
         background: var(--paper-2); border: 2px dashed var(--pink-deep); border-radius: 12px;
@@ -477,7 +481,7 @@
       }
       .lc-badge.tsunagu { background: var(--sky); color: var(--ink); }
       .lc-badge.x { background: var(--ink); }
-      .lc-badge.foriio { background: var(--pink); font-size: 1.02rem; letter-spacing: .02em; }
+      .link-grid:has(> :only-child) { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
       .link-card .lc-name { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 1.05rem; display: block; }
       .link-card .lc-desc { font-size: .84rem; color: var(--ink-soft); font-weight: 700; display: block; line-height: 1.55; }
       .pay-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; align-items: center; }
@@ -495,7 +499,8 @@
       }
 
       /* ---------- button arrows & speech-bubble badges ---------- */
-      .sticker.bubble { padding-left: 9px; padding-right: 9px; }
+      .sticker { text-align: center; }
+      .sticker.bubble { padding-left: 9px; padding-right: 9px; text-align: center; }
       .sticker.big.bubble { padding-left: 15px; padding-right: 15px; }
       .sticker.bubble::after {
         content: ""; position: absolute; left: 50%; bottom: -9px;
@@ -606,12 +611,11 @@
               <p>・CLIP STUDIO PAINT EX<br />・Photoshop<br />・(Live2d)</p>
             </div>
           </div>
-          <div class="skill-block">
+          <div class="skill-block design-large">
             <div class="skill-head mint">🎀デザイン類</div>
             <div class="skill-body">
               <p class="lead">→実務経験があります！</p>
-              <p>Photoshopを使用したDTPの経験があります。</p>
-              <p>対応ソフトはイラスト類と同じ3ソフトです。</p>
+              <p>・Photoshop<br />・Illustrator<br />・InDesign</p>
             </div>
           </div>
           <div class="skill-block">
@@ -767,11 +771,6 @@
             <span class="lc-badge x">𝕏</span>
             <span><span class="lc-name">X：@e3xjs（VTuber用窓口）</span>
             <span class="lc-desc">ご相談・ご依頼のDMはこちらへ</span></span>
-          </a>
-          <a class="link-card" href="https://www.foriio.com/e3xjs" target="_blank" rel="noopener">
-            <span class="lc-badge foriio">foriio</span>
-            <span><span class="lc-name">foriio（ときどき㌠）</span>
-            <span class="lc-desc">ポートフォリオを掲載しています</span></span>
           </a>
         </div>
         <div class="pay-row">
