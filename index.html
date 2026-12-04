@@ -26,6 +26,11 @@
         --sky: #7cc9f5;
         --lav: #c3aef5;
         --lemon: #ffd94d;
+        --pink-pale: #ff8ab5;
+        --mint-pale: #8fe6c9;
+        --sky-pale: #a3dbf9;
+        --lav-pale: #d2c0f8;
+        --lemon-pale: #ffe37e;
         --line: #33101f;
         --tape: rgba(255, 217, 77, .75);
         --tape-2: rgba(124, 201, 245, .7);
@@ -127,21 +132,21 @@
         box-shadow: 2px 3px 0 var(--shadow);
         position: relative;
       }
-      .sticker.pink { background: var(--pink); color: #fff; }
-      .sticker.lemon { background: var(--lemon); }
-      .sticker.mint { background: var(--mint); }
-      .sticker.sky { background: var(--sky); }
-      .sticker.lav { background: var(--lav); }
+      .sticker.pink { background: var(--pink-pale); color: #fff; }
+      .sticker.lemon { background: var(--lemon-pale); }
+      .sticker.mint { background: var(--mint-pale); }
+      .sticker.sky { background: var(--sky-pale); }
+      .sticker.lav { background: var(--lav-pale); }
 
       /* ---------- hero ---------- */
       .hero { text-align: center; padding: 40px 22px 34px; margin-top: 22px; overflow: visible; }
       .burst {
-        position: absolute; top: -24px; right: -12px;
+        position: absolute; top: -24px; left: 50%;
         width: 188px; height: 104px;
-        background: var(--lemon);
+        background: var(--lemon-pale);
         clip-path: polygon(50% 0%, 61% 12%, 76% 6%, 80% 21%, 95% 22%, 92% 37%, 100% 46%, 89% 55%, 95% 68%, 81% 71%, 79% 86%, 65% 82%, 55% 95%, 45% 83%, 31% 90%, 28% 75%, 13% 76%, 15% 61%, 2% 52%, 13% 43%, 9% 28%, 24% 28%, 29% 13%, 42% 20%);
         display: grid; place-items: center;
-        transform: rotate(10deg);
+        transform: translateX(-50%) rotate(10deg);
         z-index: 4;
       }
       .burst span {
@@ -489,6 +494,8 @@
       }
 
       /* ---------- button arrows & speech-bubble badges ---------- */
+      .sticker.bubble { padding-left: 9px; padding-right: 9px; }
+      .sticker.big.bubble { padding-left: 15px; padding-right: 15px; }
       .sticker.bubble::after {
         content: ""; position: absolute; left: 50%; bottom: -9px;
         width: 15px; height: 15px;
@@ -498,10 +505,10 @@
         border-bottom: 2.5px solid var(--line);
         border-bottom-right-radius: 5px;
       }
-      .sticker.bubble.pink::after { background: var(--pink); }
-      .sticker.bubble.lemon::after { background: var(--lemon); }
-      .sticker.bubble.mint::after { background: var(--mint); }
-      .sticker.bubble.sky::after { background: var(--sky); }
+      .sticker.bubble.pink::after { background: var(--pink-pale); }
+      .sticker.bubble.lemon::after { background: var(--lemon-pale); }
+      .sticker.bubble.mint::after { background: var(--mint-pale); }
+      .sticker.bubble.sky::after { background: var(--sky-pale); }
       .btn.main::after { content: "›"; margin-left: 3px; font-size: 1.3em; line-height: 1; font-weight: 900; }
       .btn.sub::after, .btn.sky::after { content: "↓"; margin-left: 3px; font-size: .95em; line-height: 1; font-weight: 900; color: var(--pink-deep); }
       /* ---------- lightbox ---------- */
