@@ -146,13 +146,14 @@
         background: var(--lemon-pale);
         clip-path: polygon(50% 0%, 61% 12%, 76% 6%, 80% 21%, 95% 22%, 92% 37%, 100% 46%, 89% 55%, 95% 68%, 81% 71%, 79% 86%, 65% 82%, 55% 95%, 45% 83%, 31% 90%, 28% 75%, 13% 76%, 15% 61%, 2% 52%, 13% 43%, 9% 28%, 24% 28%, 29% 13%, 42% 20%);
         display: grid; place-items: center;
-        transform: translateX(-50%) rotate(10deg);
+        transform: translateX(-50%) rotate(0deg);
         z-index: 4;
       }
       .burst span {
         font-family: "Zen Maru Gothic", sans-serif; font-weight: 900;
         font-size: 1.35rem; line-height: 1.25; text-align: center; color: var(--ink);
         white-space: nowrap;
+        transform: translate(1px, -1px);
       }
       .sticker.big { font-size: 1.08rem; padding: 8px 22px; border-width: 3px; }
       .avatar {
