@@ -187,6 +187,7 @@
       }
       .catch em { font-style: normal; background: linear-gradient(transparent 62%, var(--lemon) 62%); padding: 0 .15em; }
       .hero .desc { color: var(--ink-soft); font-weight: 700; max-width: 36em; margin: 8px auto 0; font-size: .95rem; }
+      .hero .desc .one-line { white-space: nowrap; font-size: clamp(.72rem, 3.7vw, .95rem); letter-spacing: -.01em; }
       .badges { display: flex; flex-wrap: wrap; gap: 20px 10px; justify-content: center; align-items: center; align-content: center; text-align: center; width: 100%; margin: 18px auto 10px; }
       .badges .sticker { text-align: center; margin-left: auto; margin-right: auto; }
       .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 20px; }
@@ -302,6 +303,7 @@
       /* ---------- price ---------- */
       .price-grid { display: grid; gap: 20px; align-items: start; }
       @media (min-width: 720px) { .price-grid { grid-template-columns: 1.15fr .85fr; } }
+      .price-grid:has(> :only-child) { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
       .menu {
         border: 2.5px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff;
       }
@@ -554,7 +556,7 @@
         <h1>ときどき㌠</h1>
         <p class="handle">@e3xjs ／ ときどき㌠</p>
         <p class="catch">VTuberさん向け🎀<br /><em>かわいいキャライラスト</em>描きます！</p>
-        <p class="desc">通常イラスト・デフォルメなど、<br />配信やSNSで使えるイラストをお描きします。<br />まずはお気軽にDMへご相談ください✉️</p>
+        <p class="desc">通常イラスト・デフォルメなど、<br /><span class="one-line">配信やSNSで使えるイラストをお描きします。</span><br />まずはお気軽にDMへご相談ください✉️</p>
         <div class="badges">
           <span class="sticker pink big bubble">ご依頼 受付中</span>
           <span class="sticker lemon bubble">つなぐ 評価 ★5.0</span>
@@ -670,17 +672,7 @@
               <tr><td>全身</td><td class="price">700<small>円</small><span class="bang">！</span></td></tr>
             </table>
           </div>
-          <div class="menu regular">
-            <div class="menu-head gray">通常料金</div>
-            <table>
-              <tr><td>デフォルメ（ちびキャラ）</td><td class="price">500<small>円</small></td></tr>
-              <tr><td>胸上</td><td class="price">800<small>円</small></td></tr>
-              <tr><td>腰上</td><td class="price">1,500<small>円</small></td></tr>
-              <tr><td>全身</td><td class="price">2,000<small>円</small></td></tr>
-            </table>
-          </div>
         </div>
-        <p class="price-note muted-note">※ 通常料金は商用利用込みの料金です。</p>
 
         <h3 class="opt-title">オプション</h3>
         <ul class="opt-list">
@@ -694,14 +686,6 @@
         <div class="sim" id="sim">
           <h3><span class="heart">♥</span>料金シミュレーション</h3>
           <p class="sim-sub">メニューと人数、オプションを選ぶと、その場で合計金額の目安が計算されます。</p>
-
-          <div class="sim-group">
-            <span class="sim-label" id="sim-plan-label">料金プラン</span>
-            <div class="seg" role="group" aria-labelledby="sim-plan-label">
-              <button type="button" data-plan="special" aria-pressed="true">12月、1月限定価格</button>
-              <button type="button" data-plan="regular" aria-pressed="false">通常料金</button>
-            </div>
-          </div>
 
           <div class="sim-group">
             <span class="sim-label" id="sim-menu-label">メニュー</span>
@@ -828,13 +812,9 @@
         });
 
         /* ---------- price simulator ---------- */
-        var PRICES = {
-          special: { deforme: 200, bust: 300, waist: 500, full: 700 },
-          regular: { deforme: 500, bust: 800, waist: 1500, full: 2000 }
-        };
+        var PRICES = { deforme: 200, bust: 300, waist: 500, full: 700 };
         var MENU_NAMES = { deforme: 'デフォルメ（ちびキャラ）', bust: '胸上', waist: '腰上', full: '全身' };
-        var simState = { plan: 'special', menu: 'deforme', count: 1 };
-        var planBtns = document.querySelectorAll('[data-plan]');
+        var simState = { menu: 'deforme', count: 1 };
         var menuBtns = document.querySelectorAll('[data-menu]');
         var optBtns = document.querySelectorAll('#sim-opts .opt-toggle');
         var countNum = document.getElementById('count-num');
@@ -846,7 +826,7 @@
         function yen(n) { return n.toLocaleString('ja-JP'); }
 
         function renderSim() {
-          var unit = PRICES[simState.plan][simState.menu];
+          var unit = PRICES[simState.menu];
           var base = unit * simState.count;
           var total = base;
           var rows = '';
@@ -867,7 +847,7 @@
           for (var j = 0; j < menuBtns.length; j++) {
             var key = menuBtns[j].getAttribute('data-menu');
             var yenEl = menuBtns[j].querySelector('[data-yen]');
-            if (yenEl) yenEl.textContent = yen(PRICES[simState.plan][key]) + '円';
+            if (yenEl) yenEl.textContent = yen(PRICES[key]) + '円';
           }
         }
 
@@ -881,7 +861,6 @@
             });
           }
         }
-        bindToggle(planBtns, 'data-plan', function (v) { simState.plan = v; });
         bindToggle(menuBtns, 'data-menu', function (v) { simState.menu = v; });
         for (var o = 0; o < optBtns.length; o++) {
           optBtns[o].addEventListener('click', function () {
